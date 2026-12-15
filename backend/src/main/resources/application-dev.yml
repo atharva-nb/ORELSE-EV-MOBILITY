@@ -1,0 +1,44 @@
+spring:
+  config:
+    activate:
+      on-profile: dev
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/orelse_ev_mobility}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate   # schema changes only through Flyway (Phase 5-7 decision; was 'update')
+    show-sql: true
+
+logging:
+  level:
+    root: INFO
+    com.orelse.evmobility: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql: TRACE
+
+# Local development defaults ONLY. These are the values previously hard-coded in
+# application.yml, kept here so existing local sessions and mock integrations keep working.
+# They are not secrets for any real environment; never use them outside local development.
+app:
+  drivers:
+    self-registration-enabled: true   # DEVELOPMENT ONLY (no email verification)
+  storage:
+    provider: local   # DEVELOPMENT ONLY: private folder on this machine, no backup or replication
+    local:
+      base-dir: ${ORELSE_STORAGE_DIR:${user.home}/.orelse/private-storage}
+  documents:
+    require-clean-scan: false   # DEVELOPMENT ONLY: no malware scanner is integrated (scan_status stays NOT_SCANNED)
+  jwt:
+    secret: ${JWT_SECRET:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+  integration:
+    cms:
+      api-key: ${CMS_API_KEY:mock-cms-api-key-test-value}
+      webhook-secret: ${CMS_WEBHOOK_SECRET:mock-cms-webhook-secret}
+      simulator:
+        enabled: true   # DEVELOPMENT ONLY: SIMULATED charger events (CmsSimulator); labelled SIMULATED in the UI
+    finance:
+      api-key: ${FINANCE_API_KEY:mock-finance-api-key-test-value}
+      webhook-secret: ${FINANCE_WEBHOOK_SECRET:mock-finance-webhook-secret}

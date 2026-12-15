@@ -1,0 +1,53 @@
+spring:
+  config:
+    activate:
+      on-profile: test
+  datasource:
+    url: jdbc:h2:mem:orelse_test;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=PostgreSQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    database-platform: org.hibernate.dialect.H2Dialect
+  flyway:
+    enabled: false
+
+app:
+  storage:
+    provider: local
+    local:
+      base-dir: ${java.io.tmpdir}/orelse-test-storage
+  documents:
+    require-clean-scan: false
+  jwt:
+    secret: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+    expiration-ms: 3600000
+    refresh-expiration-ms: 7200000
+  notifications:
+    heartbeat-monitor:
+      enabled: false
+  charging:
+    schedulers:
+      enabled: false   # tests call the watchdog/relay services directly
+  drivers:
+    self-registration-enabled: true
+  integration:
+    cms:
+      mode: mock
+      webhook-secret: test-cms-webhook-secret
+      simulator:
+        enabled: false
+    finance:
+      mode: mock
+      webhook-secret: test-finance-webhook-secret
+
+# Existing suites log in many times from one address; SecurityGateTests overrides these with low limits.
+  rate-limit:
+    login-per-ip: { max: 100000, window-seconds: 60 }
+    login-failures-per-account: { max: 100000, window-seconds: 900 }
+    refresh-per-ip: { max: 100000, window-seconds: 60 }
+    invitation-public-per-ip: { max: 100000, window-seconds: 60 }
+    invitation-create-per-user: { max: 100000, window-seconds: 3600 }

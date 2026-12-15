@@ -1,0 +1,104 @@
+spring:
+  application:
+    name: orelse-ev-mobility-backend
+  # No default profile: the app refuses to start unless a profile is chosen explicitly
+  # (SPRING_PROFILES_ACTIVE=prod, or dev for local work). See ProfileSafetyGuard.
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Flyway owns the schema; Hibernate only validates it (was 'update').
+      ddl-auto: ${JPA_DDL_AUTO:validate}
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          batch_size: 50
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 26MB
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    validate-on-migrate: true   # re-enabled 2026-12-14 after the approved dev-only V6 repair (VER-01)
+    out-of-order: true
+    locations: classpath:db/migration
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+# Application-specific properties
+app:
+  jwt:
+    # Required. Base64, >= 256 bits. No default outside the dev profile.
+    secret: ${JWT_SECRET:}
+    expiration-ms: 86400000 # 24 hours
+    refresh-expiration-ms: 604800000 # 7 days
+  security:
+    cors:
+      allowed-origins:
+        - "http://localhost:3000"
+        - "http://localhost:5173"
+        - "http://127.0.0.1:5173"
+      allowed-methods:
+        - "GET"
+        - "POST"
+        - "PUT"
+        - "PATCH"
+        - "DELETE"
+        - "OPTIONS"
+      allowed-headers: "*"
+      allow-credentials: true
+  integration:
+    cms:
+      mode: ${CMS_MODE:mock} # 'mock' or 'live'
+      base-url: ${CMS_BASE_URL:https://mock-cms.orelse-mobility.internal/api/v1}
+      api-key: ${CMS_API_KEY:}
+      webhook-secret: ${CMS_WEBHOOK_SECRET:}
+      # AvailabilityResolver (V3 section 5.1): AVAILABLE only when CMS-confirmed within this window.
+      status-fresh-minutes: ${CMS_STATUS_FRESH_MINUTES:5}
+      offline-after-minutes: ${CMS_OFFLINE_AFTER_MINUTES:10}
+      link-down-after-minutes: ${CMS_LINK_DOWN_AFTER_MINUTES:15}
+      simulator:
+        enabled: false   # development-only simulated charger events; never enable outside dev
+    finance:
+      mode: ${FINANCE_MODE:mock} # 'mock' or 'live'
+      base-url: ${FINANCE_BASE_URL:https://mock-finance.orelse-mobility.internal/api/v1}
+      api-key: ${FINANCE_API_KEY:}
+      webhook-secret: ${FINANCE_WEBHOOK_SECRET:}
+    # Inbound webhooks must be signed and no older than this (replay protection).
+    webhook-window-seconds: 300
+  # Private document storage. No provider by default: uploads fail closed until one is approved and configured.
+  storage:
+    provider: ${STORAGE_PROVIDER:none}
+  documents:
+    max-size-bytes: 26214400
+    # Verification requires a CLEAN malware scan. No scanner is integrated yet, so this blocks verification
+    # wherever it is true (the safe default). Only the dev and test profiles relax it.
+    require-clean-scan: ${DOCUMENTS_REQUIRE_CLEAN_SCAN:true}
+  host:
+    cms-verification-max-age-hours: 72
+  charging:
+    start-timeout-seconds: 120
+    stop-timeout-seconds: 300
+    telemetry-silent-minutes: 15
+    one-open-session-per-driver: true
+  drivers:
+    # Public driver self-registration. Off by default: no email provider is configured, so accounts are not
+    # email-verified. The dev profile enables it.
+    self-registration-enabled: ${DRIVER_SELF_REGISTRATION_ENABLED:false}
+  stations:
+    max-radius-km: 50
+  rate-limit:
+    enabled: true
+    trust-forwarded-for: ${RATE_LIMIT_TRUST_FORWARDED_FOR:false}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: method

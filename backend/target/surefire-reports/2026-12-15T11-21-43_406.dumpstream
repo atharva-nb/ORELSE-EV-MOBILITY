@@ -1,0 +1,5 @@
+# Created at 2026-12-15T11:21:44.925
+Boot Manifest-JAR contains absolute paths in classpath 'D:\orelse\EV_MOBILITY\backend\target\test-classes'
+Hint: <argLine>-Djdk.net.URLClassPath.disableClassPathURLCheck=true</argLine>
+'other' has different root
+

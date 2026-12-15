@@ -1,0 +1,469 @@
+{
+  "info": {
+    "_postman_id": "orelse-ev-mobility-api-collection",
+    "name": "ORELSE EV Mobility REST APIs",
+    "description": "Comprehensive Postman collection for ORELSE EV Mobility covering Dashboard, Sites, Chargers, Sessions, Vehicles, Fleets, and Energy Management.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{authToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080", "type": "string" },
+    { "key": "authToken", "value": "YOUR_JWT_ACCESS_TOKEN", "type": "string" },
+    { "key": "siteId", "value": "10000000-0000-0000-0000-000000000001", "type": "string" },
+    { "key": "chargerId", "value": "20000000-0000-0000-0000-000000000001", "type": "string" },
+    { "key": "connectorId", "value": "30000000-0000-0000-0000-000000000001", "type": "string" },
+    { "key": "sessionId", "value": "60000000-0000-0000-0000-000000000001", "type": "string" },
+    { "key": "fleetId", "value": "40000000-0000-0000-0000-000000000001", "type": "string" },
+    { "key": "vehicleId", "value": "50000000-0000-0000-0000-000000000001", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "1. Authentication",
+      "item": [
+        {
+          "name": "Login (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@orelse.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "v1", "auth", "login"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Dashboard",
+      "item": [
+        {
+          "name": "Get Dashboard Summary",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/dashboard/summary", "host": ["{{baseUrl}}"], "path": ["api", "v1", "dashboard", "summary"] }
+          }
+        },
+        {
+          "name": "Get Total Sites Count",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/dashboard/sites-count", "host": ["{{baseUrl}}"], "path": ["api", "v1", "dashboard", "sites-count"] }
+          }
+        },
+        {
+          "name": "Get Total Chargers Count",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/dashboard/chargers-count", "host": ["{{baseUrl}}"], "path": ["api", "v1", "dashboard", "chargers-count"] }
+          }
+        },
+        {
+          "name": "Get Chargers Online/Offline Status",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/dashboard/chargers-status", "host": ["{{baseUrl}}"], "path": ["api", "v1", "dashboard", "chargers-status"] }
+          }
+        },
+        {
+          "name": "Get Active Sessions Count",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/dashboard/active-sessions", "host": ["{{baseUrl}}"], "path": ["api", "v1", "dashboard", "active-sessions"] }
+          }
+        },
+        {
+          "name": "Get Total Energy Consumption",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/dashboard/total-energy", "host": ["{{baseUrl}}"], "path": ["api", "v1", "dashboard", "total-energy"] }
+          }
+        },
+        {
+          "name": "Get Recent Charging Activity",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/dashboard/recent-activity", "host": ["{{baseUrl}}"], "path": ["api", "v1", "dashboard", "recent-activity"] }
+          }
+        },
+        {
+          "name": "Get Executive KPIs",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/dashboard/kpis", "host": ["{{baseUrl}}"], "path": ["api", "v1", "dashboard", "kpis"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Sites",
+      "item": [
+        {
+          "name": "Create Site",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"siteCode\": \"SITE-MUM-01\",\n  \"name\": \"Bandra Kurla Complex Hub\",\n  \"address\": \"G Block, BKC, Bandra East\",\n  \"city\": \"Mumbai\",\n  \"state\": \"Maharashtra\",\n  \"postalCode\": \"400051\",\n  \"latitude\": 19.065714,\n  \"longitude\": 72.868221,\n  \"totalGridCapacityKw\": 750.00,\n  \"status\": \"ACTIVE\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/sites", "host": ["{{baseUrl}}"], "path": ["api", "v1", "sites"] }
+          }
+        },
+        {
+          "name": "Get All Sites (Paged & Filtered)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/sites?city=Bengaluru&status=ACTIVE&page=0&size=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "sites"],
+              "query": [
+                { "key": "city", "value": "Bengaluru" },
+                { "key": "status", "value": "ACTIVE" },
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Site Details by ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/sites/{{siteId}}", "host": ["{{baseUrl}}"], "path": ["api", "v1", "sites", "{{siteId}}"] }
+          }
+        },
+        {
+          "name": "Update Site",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Electronic City High-Power EV Campus\",\n  \"totalGridCapacityKw\": 600.00,\n  \"status\": \"ACTIVE\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/sites/{{siteId}}", "host": ["{{baseUrl}}"], "path": ["api", "v1", "sites", "{{siteId}}"] }
+          }
+        },
+        {
+          "name": "Decommission Site",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/v1/sites/{{siteId}}", "host": ["{{baseUrl}}"], "path": ["api", "v1", "sites", "{{siteId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Chargers",
+      "item": [
+        {
+          "name": "Add Charger",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"siteId\": \"{{siteId}}\",\n  \"cmsChargerId\": \"CP-BLR-103\",\n  \"serialNumber\": \"ABB-TERRA-2026-003\",\n  \"vendor\": \"ABB\",\n  \"model\": \"Terra 184\",\n  \"firmwareVersion\": \"v3.4.0\",\n  \"maxPowerOutputKw\": 180.00,\n  \"powerType\": \"DC\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/chargers", "host": ["{{baseUrl}}"], "path": ["api", "v1", "chargers"] }
+          }
+        },
+        {
+          "name": "Get Charger List (Filtered by Site & Status)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/chargers?siteId={{siteId}}&status=ONLINE&page=0&size=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "chargers"],
+              "query": [
+                { "key": "siteId", "value": "{{siteId}}" },
+                { "key": "status", "value": "ONLINE" },
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Charger Details by ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/chargers/{{chargerId}}", "host": ["{{baseUrl}}"], "path": ["api", "v1", "chargers", "{{chargerId}}"] }
+          }
+        },
+        {
+          "name": "Get Charger Real-Time Status",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/chargers/{{chargerId}}/status", "host": ["{{baseUrl}}"], "path": ["api", "v1", "chargers", "{{chargerId}}", "status"] }
+          }
+        },
+        {
+          "name": "Update Charger",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firmwareVersion\": \"v3.4.1-patch\",\n  \"maxPowerOutputKw\": 180.00\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/chargers/{{chargerId}}", "host": ["{{baseUrl}}"], "path": ["api", "v1", "chargers", "{{chargerId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Charging Sessions",
+      "item": [
+        {
+          "name": "Start Charging Session",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"connectorId\": \"{{connectorId}}\",\n  \"vehicleId\": \"{{vehicleId}}\",\n  \"fleetId\": \"{{fleetId}}\",\n  \"authMethod\": \"APP_REMOTE\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/sessions/start", "host": ["{{baseUrl}}"], "path": ["api", "v1", "sessions", "start"] }
+          }
+        },
+        {
+          "name": "Stop Charging Session",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stopReason\": \"REMOTE\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/sessions/{{sessionId}}/stop", "host": ["{{baseUrl}}"], "path": ["api", "v1", "sessions", "{{sessionId}}", "stop"] }
+          }
+        },
+        {
+          "name": "Get All Sessions (Filter by Date, Site, Status)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/sessions?siteId={{siteId}}&status=COMPLETED&page=0&size=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "sessions"],
+              "query": [
+                { "key": "siteId", "value": "{{siteId}}" },
+                { "key": "status", "value": "COMPLETED" },
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Session Details by ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/sessions/{{sessionId}}", "host": ["{{baseUrl}}"], "path": ["api", "v1", "sessions", "{{sessionId}}"] }
+          }
+        },
+        {
+          "name": "Get Session Energy Consumption",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/sessions/{{sessionId}}/energy", "host": ["{{baseUrl}}"], "path": ["api", "v1", "sessions", "{{sessionId}}", "energy"] }
+          }
+        },
+        {
+          "name": "Get Network Energy Summary",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/sessions/energy-summary?siteId={{siteId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "sessions", "energy-summary"],
+              "query": [{ "key": "siteId", "value": "{{siteId}}" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Vehicles",
+      "item": [
+        {
+          "name": "Create Vehicle",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"licensePlate\": \"KA01EV9999\",\n  \"vin\": \"MAT99999999999999\",\n  \"make\": \"BYD\",\n  \"model\": \"Atto 3 Cargo\",\n  \"batteryCapacityKwh\": 60.48,\n  \"supportedConnectors\": \"CCS2\",\n  \"rfidTag\": \"RFID-TAG-BYD-99\",\n  \"fleetId\": \"{{fleetId}}\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/vehicles", "host": ["{{baseUrl}}"], "path": ["api", "v1", "vehicles"] }
+          }
+        },
+        {
+          "name": "Get Vehicle List (Paged & Filtered)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/vehicles?fleetId={{fleetId}}&status=ACTIVE&page=0&size=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "vehicles"],
+              "query": [
+                { "key": "fleetId", "value": "{{fleetId}}" },
+                { "key": "status", "value": "ACTIVE" },
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Vehicle Details by ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/vehicles/{{vehicleId}}", "host": ["{{baseUrl}}"], "path": ["api", "v1", "vehicles", "{{vehicleId}}"] }
+          }
+        },
+        {
+          "name": "Update Vehicle",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rfidTag\": \"RFID-TAG-UPDATED-001\",\n  \"status\": \"ACTIVE\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/vehicles/{{vehicleId}}", "host": ["{{baseUrl}}"], "path": ["api", "v1", "vehicles", "{{vehicleId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Fleets",
+      "item": [
+        {
+          "name": "Create Fleet",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fleetCode\": \"FLT-QUICK-02\",\n  \"companyName\": \"QuickFast EV Deliveries Pvt Ltd\",\n  \"taxRegistrationNo\": \"29XYZPQ1234K1Z0\",\n  \"billingModel\": \"POSTPAID_MONTHLY\",\n  \"creditLimit\": 200000.00,\n  \"managerUserId\": \"22222222-2222-2222-2222-222222222222\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/fleets", "host": ["{{baseUrl}}"], "path": ["api", "v1", "fleets"] }
+          }
+        },
+        {
+          "name": "Get Fleet Details by ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/fleets/{{fleetId}}", "host": ["{{baseUrl}}"], "path": ["api", "v1", "fleets", "{{fleetId}}"] }
+          }
+        },
+        {
+          "name": "Get Fleet Utilization Metrics",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/fleets/{{fleetId}}/utilization", "host": ["{{baseUrl}}"], "path": ["api", "v1", "fleets", "{{fleetId}}", "utilization"] }
+          }
+        },
+        {
+          "name": "Assign Vehicle to Fleet",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vehicleId\": \"{{vehicleId}}\",\n  \"dailyChargingKwhQuota\": 100.00,\n  \"notes\": \"Dedicated overnight delivery vehicle\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/fleets/{{fleetId}}/vehicles", "host": ["{{baseUrl}}"], "path": ["api", "v1", "fleets", "{{fleetId}}", "vehicles"] }
+          }
+        },
+        {
+          "name": "Get Vehicles Assigned to Fleet",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/fleets/{{fleetId}}/vehicles", "host": ["{{baseUrl}}"], "path": ["api", "v1", "fleets", "{{fleetId}}", "vehicles"] }
+          }
+        },
+        {
+          "name": "Unassign Vehicle from Fleet",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/v1/fleets/{{fleetId}}/vehicles/{{vehicleId}}", "host": ["{{baseUrl}}"], "path": ["api", "v1", "fleets", "{{fleetId}}", "vehicles", "{{vehicleId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Energy Management",
+      "item": [
+        {
+          "name": "Filter Energy Usage by Site & Date",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/energy/usage?siteId={{siteId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "energy", "usage"],
+              "query": [{ "key": "siteId", "value": "{{siteId}}" }]
+            }
+          }
+        },
+        {
+          "name": "Get Energy Consumption Reports",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/energy/reports?siteId={{siteId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "energy", "reports"],
+              "query": [{ "key": "siteId", "value": "{{siteId}}" }]
+            }
+          }
+        },
+        {
+          "name": "Get Telemetry Meter Readings (Paged)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/energy/meter-readings?sessionId={{sessionId}}&page=0&size=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "energy", "meter-readings"],
+              "query": [
+                { "key": "sessionId", "value": "{{sessionId}}" },
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Site Real-Time Grid Load",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/energy/site/{{siteId}}", "host": ["{{baseUrl}}"], "path": ["api", "v1", "energy", "site", "{{siteId}}"] }
+          }
+        },
+        {
+          "name": "Get Network Grid Overview",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/energy/overview", "host": ["{{baseUrl}}"], "path": ["api", "v1", "energy", "overview"] }
+          }
+        }
+      ]
+    }
+  ]
+}

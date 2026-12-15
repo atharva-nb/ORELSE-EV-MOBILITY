@@ -1,0 +1,11 @@
+com\orelse\evmobility\ChargingPlatformTests.class
+com\orelse\evmobility\HostModuleTests.class
+com\orelse\evmobility\Phase2VerificationTests.class
+com\orelse\evmobility\DiscomModuleTests.class
+com\orelse\evmobility\SecurityGateTests.class
+com\orelse\evmobility\CmsTestSupport.class
+com\orelse\evmobility\migration\FlywayPostgresMigrationTest.class
+com\orelse\evmobility\InvitationSecurityTests.class
+com\orelse\evmobility\OrelseEvMobilityApplicationTests.class
+com\orelse\evmobility\Phase2SecurityTests.class
+com\orelse\evmobility\config\guard\ProfileSafetyGuardAccess.class

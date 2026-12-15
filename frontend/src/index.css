@@ -1,0 +1,43 @@
+@import './styles/theme.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-950 text-slate-100 font-sans antialiased;
+  }
+}
+
+/* Light theme: cards and panels get a subtle elevation instead of relying on
+   dark-on-dark contrast. Matches bordered surfaces used across existing pages. */
+@layer components {
+  [data-theme='light'] .rounded-xl.border,
+  [data-theme='light'] .rounded-2xl.border {
+    box-shadow: var(--shadow-card);
+  }
+  [data-theme='light'] .shadow-xl,
+  [data-theme='light'] .shadow-2xl {
+    box-shadow: var(--shadow-overlay);
+  }
+}
+
+/* Custom modern scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
